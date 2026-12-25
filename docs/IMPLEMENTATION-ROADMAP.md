@@ -81,3 +81,8 @@ Safe documentation changes may proceed. Production, credentials, personal data, 
 | Date | Result |
 |---|---|
 | 2026-12-14 | Standard roadmap created; project-specific state NOT ASSESSED pending evidence-based review |
+
+
+### Lifecycle script review — 2026-12-25
+
+LP-UPD-001 (medium, FIXED—UNVERIFIED): startup previously pulled the checked-out branch's configured upstream despite main-only policy. Require main, fetch origin/main and fast-forward that ref explicitly. Preserve existing local-change and unfinished-operation guards. Acceptance: main fast-forward succeeds, feature/detached/dirty checkout untouched, divergence refused. Windows runtime and projector test pending; source-only change, no live update. Reviewer: ChatGPT, 2026-12-25.

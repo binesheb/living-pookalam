@@ -31,10 +31,16 @@ echo Untrusted Git origin detected. Automatic update was skipped to protect the 
 goto deps
 
 :trusted_origin
+set "CURRENT_BRANCH="
+for /f "delims=" %%B in ('git branch --show-current') do set "CURRENT_BRANCH=%%B"
+if not "%CURRENT_BRANCH%"=="main" (
+    echo Checkout is not on main. Automatic update skipped.
+    goto deps
+)
 echo Checking for updates...
-git fetch origin
+git fetch origin main
 if errorlevel 1 goto deps
-git pull --ff-only
+git merge --ff-only origin/main
 if not errorlevel 1 goto deps
 
 echo Normal update failed. Keeping current version.
